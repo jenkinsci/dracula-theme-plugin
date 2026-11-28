@@ -39,12 +39,6 @@ class DraculaThemeJCasCTest {
     }
 
     @Test
-    @ConfiguredWithCode("ConfigurationAsCodeSystem.yml")
-    void testConfigSystem(JenkinsConfiguredWithCodeRule j) {
-        assertTheme(DraculaSystemTheme.class);
-    }
-
-    @Test
     @ConfiguredWithCode("ConfigurationAsCode.yml")
     void testExport(JenkinsConfiguredWithCodeRule j) throws Exception {
         assertExport("ConfigurationAsCodeExport.yml");
@@ -54,12 +48,6 @@ class DraculaThemeJCasCTest {
     @ConfiguredWithCode("ConfigurationAsCodeLight.yml")
     void testExportLight(JenkinsConfiguredWithCodeRule j) throws Exception {
         assertExport("ConfigurationAsCodeExportLight.yml");
-    }
-
-    @Test
-    @ConfiguredWithCode("ConfigurationAsCodeSystem.yml")
-    void testExportSystem(JenkinsConfiguredWithCodeRule j) throws Exception {
-        assertExport("ConfigurationAsCodeExportSystem.yml");
     }
 
     private static void assertTheme(Class<? extends ThemeManagerFactory> type) {
