@@ -13,7 +13,6 @@ import static org.hamcrest.Matchers.matchesPattern;
 import io.jenkins.plugins.thememanager.ThemeManagerPageDecorator;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.regex.Matcher;
@@ -64,9 +63,22 @@ class DraculaThemeTest {
     }
 
     @Test
-    void setsBootstrapColorMode(JenkinsRule j) {
-        assertThat(new DraculaTheme().getTheme().getProperty("bootstrap", "theme"), is(Optional.of("dark")));
-        assertThat(new DraculaLightTheme().getTheme().getProperty("bootstrap", "theme"), is(Optional.of("light")));
+    void setsBootstrapColorMode(JenkinsRule j) throws Exception {
+        assertBootstrapColorMode(j, new DraculaTheme(), "dark");
+        assertBootstrapColorMode(j, new DraculaLightTheme(), "light");
+    }
+
+    private static void assertBootstrapColorMode(JenkinsRule j, AbstractDraculaTheme theme, String expectedMode)
+            throws Exception {
+        ThemeManagerPageDecorator.get().setTheme(theme);
+        try (JenkinsRule.WebClient wc = j.createWebClient()) {
+            wc.getOptions().setCssEnabled(false);
+            HtmlPage page = wc.goTo("");
+            assertThat(
+                    page.executeJavaScript("window.getThemeManagerProperty('bootstrap', 'theme')")
+                            .getJavaScriptResult(),
+                    is(expectedMode));
+        }
     }
 
     @Test
