@@ -53,7 +53,7 @@ class DraculaThemeJCasCTest {
     private static void assertTheme(Class<? extends ThemeManagerFactory> type) {
         ThemeManagerPageDecorator decorator = ThemeManagerPageDecorator.get();
 
-        ThemeManagerFactory theme = decorator.getTheme();
+        ThemeManagerFactory theme = decorator.findThemeFactory();
         assertNotNull(theme);
         assertThat(decorator.isDisableUserThemes(), is(true));
         assertThat(theme, instanceOf(type));
