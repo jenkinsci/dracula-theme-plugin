@@ -11,6 +11,7 @@ import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.matchesPattern;
 
 import io.jenkins.plugins.thememanager.ThemeManagerPageDecorator;
+import io.jenkins.plugins.thememanager.ThemeSelection;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -99,17 +100,13 @@ class DraculaThemeTest {
 
     @Test
     void pagesUseTheThemeKey(JenkinsRule j) throws Exception {
-        assertRenders(j, new DraculaTheme(), DraculaTheme.KEY);
-        assertRenders(j, new DraculaLightTheme(), DraculaLightTheme.KEY);
-    }
-
-    private static void assertRenders(JenkinsRule j, AbstractDraculaTheme theme, String key) throws Exception {
-        ThemeManagerPageDecorator.get().setTheme(theme);
+        ThemeManagerPageDecorator.get().setTheme(new ThemeSelection(new DraculaLightTheme(), new DraculaTheme()));
         try (JenkinsRule.WebClient wc = j.createWebClient()) {
             wc.getOptions().setJavaScriptEnabled(false);
             HtmlPage page = wc.goTo("");
             String json = normalize(page.getElementById("theme-manager-theme").getTextContent());
-            assertThat(json, containsString("\"id\": \"" + key + "\""));
+            assertThat(json, containsString("\"light\":\"dracula-alucard\""));
+            assertThat(json, containsString("\"dark\":\"dracula\""));
             assertThat(
                     page.getWebResponse().getContentAsString(),
                     containsString("theme-dracula/dracula.css?v=" + AbstractDraculaTheme.cssVersion()));
