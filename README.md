@@ -7,7 +7,7 @@ Listed among the official Dracula themes at [draculatheme.com/jenkins](https://d
 
 [![Jenkins Plugin](https://img.shields.io/jenkins/plugin/v/dracula-theme?label=version&style=flat-square&color=bd93f9&labelColor=282a36)](https://plugins.jenkins.io/dracula-theme/)
 [![Build](https://ci.jenkins.io/buildStatus/icon?job=Plugins%2Fdracula-theme-plugin%2Fmain&style=flat-square&subject=build)](https://ci.jenkins.io/job/Plugins/job/dracula-theme-plugin/job/main/)
-[![Jenkins 2.541.3+](https://img.shields.io/badge/Jenkins-2.541.3%2B-bd93f9?style=flat-square&logo=jenkins&logoColor=f8f8f2&labelColor=282a36)](https://www.jenkins.io/changelog-stable/)
+[![Jenkins 2.555.3+](https://img.shields.io/badge/Jenkins-2.555.3%2B-bd93f9?style=flat-square&logo=jenkins&logoColor=f8f8f2&labelColor=282a36)](https://www.jenkins.io/changelog-stable/)
 
 ![Jenkins dashboard in Dracula and Dracula (Alucard)](docs/images/dashboard-dark-light.png)
 
@@ -69,7 +69,7 @@ Listed among the official Dracula themes at [draculatheme.com/jenkins](https://d
 
 ## Installation
 
-The plugin needs Jenkins 2.541.3 or newer. The [Theme Manager](https://plugins.jenkins.io/theme-manager/) plugin is installed with it as a dependency.
+The plugin needs Jenkins 2.555.3 or newer. The [Theme Manager](https://plugins.jenkins.io/theme-manager/) plugin is installed with it as a dependency.
 The themes were checked page by page on Jenkins 2.580.1 in Chrome.
 
 **From the Update Center:**
