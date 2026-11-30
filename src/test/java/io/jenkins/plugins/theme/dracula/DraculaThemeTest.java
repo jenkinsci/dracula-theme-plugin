@@ -71,7 +71,7 @@ class DraculaThemeTest {
 
     private static void assertBootstrapColorMode(JenkinsRule j, AbstractDraculaTheme theme, String expectedMode)
             throws Exception {
-        ThemeManagerPageDecorator.get().setTheme(theme);
+        ThemeManagerPageDecorator.get().setTheme(ThemeSelection.of(theme));
         try (JenkinsRule.WebClient wc = j.createWebClient()) {
             wc.getOptions().setCssEnabled(false);
             HtmlPage page = wc.goTo("");
