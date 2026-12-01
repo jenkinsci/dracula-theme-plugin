@@ -10,11 +10,10 @@ import static org.hamcrest.Matchers.in;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.matchesPattern;
 
-import io.jenkins.plugins.thememanager.Theme;
 import io.jenkins.plugins.thememanager.ThemeManagerPageDecorator;
+import io.jenkins.plugins.thememanager.ThemeSelection;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.regex.Matcher;
@@ -57,8 +56,7 @@ class DraculaThemeTest {
     @Test
     void cssUrlChangesWithContent(JenkinsRule j) {
         assertThat(AbstractDraculaTheme.cssVersion(), matchesPattern("[0-9a-f]{8}"));
-        for (AbstractDraculaTheme theme :
-                List.of(new DraculaTheme(), new DraculaLightTheme(), new DraculaSystemTheme())) {
+        for (AbstractDraculaTheme theme : List.of(new DraculaTheme(), new DraculaLightTheme())) {
             assertThat(
                     theme.getTheme().getCssUrls(),
                     contains(endsWith("dracula.css?v=" + AbstractDraculaTheme.cssVersion())));
@@ -66,14 +64,22 @@ class DraculaThemeTest {
     }
 
     @Test
-    void setsBootstrapColorMode(JenkinsRule j) {
-        assertThat(new DraculaTheme().getTheme().getProperty("bootstrap", "theme"), is(Optional.of("dark")));
-        assertThat(new DraculaLightTheme().getTheme().getProperty("bootstrap", "theme"), is(Optional.of("light")));
+    void setsBootstrapColorMode(JenkinsRule j) throws Exception {
+        assertBootstrapColorMode(j, new DraculaTheme(), "dark");
+        assertBootstrapColorMode(j, new DraculaLightTheme(), "light");
+    }
 
-        Theme system = new DraculaSystemTheme().getTheme();
-        assertThat(system.isRespectSystemAppearance(), is(true));
-        assertThat(system.getProperty("bootstrap", "theme-light"), is(Optional.of("light")));
-        assertThat(system.getProperty("bootstrap", "theme-dark"), is(Optional.of("dark")));
+    private static void assertBootstrapColorMode(JenkinsRule j, AbstractDraculaTheme theme, String expectedMode)
+            throws Exception {
+        ThemeManagerPageDecorator.get().setTheme(ThemeSelection.of(theme));
+        try (JenkinsRule.WebClient wc = j.createWebClient()) {
+            wc.getOptions().setCssEnabled(false);
+            HtmlPage page = wc.goTo("");
+            assertThat(
+                    page.executeJavaScript("window.getThemeManagerProperty('bootstrap', 'theme')")
+                            .getJavaScriptResult(),
+                    is(expectedMode));
+        }
     }
 
     @Test
@@ -81,23 +87,12 @@ class DraculaThemeTest {
         List<Rule> rules = rules(stylesheet(j));
         String dracula = selectors(DraculaTheme.KEY);
         String light = selectors(DraculaLightTheme.KEY);
-        String system = selectors(DraculaSystemTheme.KEY);
 
-        // Alucard is the default of the system theme, so the dark mode copy must come after it
         assertThat(
                 rules.stream().map(Rule::prelude).toList(),
-                contains(
-                        light + ", " + system,
-                        dracula,
-                        "@media (prefers-color-scheme: dark)",
-                        String.join(", ", dracula, light, system)));
+                contains(light, dracula, String.join(", ", dracula, light)));
 
-        // In dark mode the system theme gets the Dracula block
-        List<Rule> darkMode = rules(rules.get(2).body());
-        assertThat(darkMode.stream().map(Rule::prelude).toList(), contains(system));
-        assertThat(normalize(darkMode.get(0).body()), is(normalize(rules.get(1).body())));
-
-        // and that block overrides everything the Alucard block sets
+        // Dracula overrides every property set by Alucard
         Set<String> alucard = properties(rules.get(0).body());
         assertThat(alucard.size(), greaterThan(20));
         assertThat(alucard, everyItem(is(in(properties(rules.get(1).body())))));
@@ -105,20 +100,13 @@ class DraculaThemeTest {
 
     @Test
     void pagesUseTheThemeKey(JenkinsRule j) throws Exception {
-        assertRenders(j, new DraculaTheme(), DraculaTheme.KEY, false);
-        assertRenders(j, new DraculaLightTheme(), DraculaLightTheme.KEY, false);
-        assertRenders(j, new DraculaSystemTheme(), DraculaSystemTheme.KEY, true);
-    }
-
-    private static void assertRenders(JenkinsRule j, AbstractDraculaTheme theme, String key, boolean system)
-            throws Exception {
-        ThemeManagerPageDecorator.get().setTheme(theme);
+        ThemeManagerPageDecorator.get().setTheme(new ThemeSelection(new DraculaLightTheme(), new DraculaTheme()));
         try (JenkinsRule.WebClient wc = j.createWebClient()) {
             wc.getOptions().setJavaScriptEnabled(false);
             HtmlPage page = wc.goTo("");
             String json = normalize(page.getElementById("theme-manager-theme").getTextContent());
-            assertThat(json, containsString("\"id\": \"" + key + "\""));
-            assertThat(json, containsString("\"respect_system_appearance\": " + system));
+            assertThat(json, containsString("\"light\":\"dracula-alucard\""));
+            assertThat(json, containsString("\"dark\":\"dracula\""));
             assertThat(
                     page.getWebResponse().getContentAsString(),
                     containsString("theme-dracula/dracula.css?v=" + AbstractDraculaTheme.cssVersion()));

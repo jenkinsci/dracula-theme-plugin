@@ -1,2 +1,4 @@
 disableUserThemes: true
-theme: "draculaAlucard"
+theme:
+  dark: "draculaAlucard"
+  light: "draculaAlucard"

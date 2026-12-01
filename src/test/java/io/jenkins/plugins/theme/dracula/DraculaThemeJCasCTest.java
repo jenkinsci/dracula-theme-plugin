@@ -5,7 +5,6 @@ import static io.jenkins.plugins.casc.misc.Util.toYamlString;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.instanceOf;
 import static org.hamcrest.Matchers.is;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import hudson.ExtensionList;
 import io.jenkins.plugins.casc.ConfigurationContext;
@@ -18,6 +17,7 @@ import io.jenkins.plugins.casc.model.CNode;
 import io.jenkins.plugins.casc.model.Mapping;
 import io.jenkins.plugins.thememanager.ThemeManagerFactory;
 import io.jenkins.plugins.thememanager.ThemeManagerPageDecorator;
+import io.jenkins.plugins.thememanager.ThemeSelection;
 import java.util.Objects;
 import jenkins.appearance.AppearanceCategory;
 import jenkins.model.GlobalConfigurationCategory;
@@ -29,19 +29,32 @@ class DraculaThemeJCasCTest {
     @Test
     @ConfiguredWithCode("ConfigurationAsCode.yml")
     void testConfig(JenkinsConfiguredWithCodeRule j) {
-        assertTheme(DraculaTheme.class);
+        assertTheme(DraculaTheme.class, DraculaTheme.class);
     }
 
     @Test
     @ConfiguredWithCode("ConfigurationAsCodeLight.yml")
     void testConfigLight(JenkinsConfiguredWithCodeRule j) {
-        assertTheme(DraculaLightTheme.class);
+        assertTheme(DraculaLightTheme.class, DraculaLightTheme.class);
+    }
+
+    @Test
+    @ConfiguredWithCode("ConfigurationAsCodeLightAndDark.yml")
+    void testConfigLightAndDark(JenkinsConfiguredWithCodeRule j) {
+        assertTheme(DraculaLightTheme.class, DraculaTheme.class);
     }
 
     @Test
     @ConfiguredWithCode("ConfigurationAsCodeSystem.yml")
     void testConfigSystem(JenkinsConfiguredWithCodeRule j) {
-        assertTheme(DraculaSystemTheme.class);
+        // The symbol of the removed Dracula (System) theme still loads, as Dracula
+        assertTheme(DraculaTheme.class, DraculaTheme.class);
+    }
+
+    @Test
+    @ConfiguredWithCode("ConfigurationAsCodeSystem.yml")
+    void testExportSystem(JenkinsConfiguredWithCodeRule j) throws Exception {
+        assertExport("ConfigurationAsCodeExport.yml");
     }
 
     @Test
@@ -57,18 +70,19 @@ class DraculaThemeJCasCTest {
     }
 
     @Test
-    @ConfiguredWithCode("ConfigurationAsCodeSystem.yml")
-    void testExportSystem(JenkinsConfiguredWithCodeRule j) throws Exception {
-        assertExport("ConfigurationAsCodeExportSystem.yml");
+    @ConfiguredWithCode("ConfigurationAsCodeLightAndDark.yml")
+    void testExportLightAndDark(JenkinsConfiguredWithCodeRule j) throws Exception {
+        assertExport("ConfigurationAsCodeExportLightAndDark.yml");
     }
 
-    private static void assertTheme(Class<? extends ThemeManagerFactory> type) {
+    private static void assertTheme(
+            Class<? extends ThemeManagerFactory> light, Class<? extends ThemeManagerFactory> dark) {
         ThemeManagerPageDecorator decorator = ThemeManagerPageDecorator.get();
 
-        ThemeManagerFactory theme = decorator.getTheme();
-        assertNotNull(theme);
+        ThemeSelection theme = decorator.getTheme();
         assertThat(decorator.isDisableUserThemes(), is(true));
-        assertThat(theme, instanceOf(type));
+        assertThat(theme.getLight(), instanceOf(light));
+        assertThat(theme.getDark(), instanceOf(dark));
     }
 
     private void assertExport(String expectedFile) throws Exception {

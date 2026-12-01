@@ -28,7 +28,8 @@ public class DraculaTheme extends AbstractDraculaTheme {
     }
 
     @Extension
-    @Symbol("dracula")
+    // draculaSystem is the symbol of the removed Dracula (System) theme, JCasC reports it as obsolete
+    @Symbol({"dracula", "draculaSystem"})
     public static class DescriptorImpl extends DraculaThemeDescriptor {
 
         @Override

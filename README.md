@@ -7,7 +7,7 @@ Listed among the official Dracula themes at [draculatheme.com/jenkins](https://d
 
 [![Jenkins Plugin](https://img.shields.io/jenkins/plugin/v/dracula-theme?label=version&style=flat-square&color=bd93f9&labelColor=282a36)](https://plugins.jenkins.io/dracula-theme/)
 [![Build](https://ci.jenkins.io/buildStatus/icon?job=Plugins%2Fdracula-theme-plugin%2Fmain&style=flat-square&subject=build)](https://ci.jenkins.io/job/Plugins/job/dracula-theme-plugin/job/main/)
-[![Jenkins 2.541.3+](https://img.shields.io/badge/Jenkins-2.541.3%2B-bd93f9?style=flat-square&logo=jenkins&logoColor=f8f8f2&labelColor=282a36)](https://www.jenkins.io/changelog-stable/)
+[![Jenkins 2.555.3+](https://img.shields.io/badge/Jenkins-2.555.3%2B-bd93f9?style=flat-square&logo=jenkins&logoColor=f8f8f2&labelColor=282a36)](https://www.jenkins.io/changelog-stable/)
 
 ![Jenkins dashboard in Dracula and Dracula (Alucard)](docs/images/dashboard-dark-light.png)
 
@@ -15,7 +15,7 @@ Listed among the official Dracula themes at [draculatheme.com/jenkins](https://d
 
 ## Features
 
-- **Three themes.** **Dracula** is the dark theme. **Dracula (Alucard)** uses Alucard, the official light variant of the palette. **Dracula (System)** follows the dark mode setting of the operating system and switches between the two.
+- **Two themes.** **Dracula** is the dark theme. **Dracula (Alucard)** uses Alucard, the official light variant of the palette. Select both for light and dark mode in Theme Manager to follow the operating system setting.
 - **The whole Jenkins UI in Dracula colors.** Pages, side panels, cards, tables, forms, buttons, tooltips, dropdowns and dialogs use the colors of the [Dracula spec](https://draculatheme.com/spec).
 - **Status colors from the palette.** Successful, failed and unstable builds use the green, red and orange of the palette.
 - **Built on Jenkins design tokens.** The themes set only the Jenkins design tokens, so everything that uses them gets the palette with no extra CSS: [Pipeline Graph View](https://plugins.jenkins.io/pipeline-graph-view/), the Pipeline editor, the Script Console, Prism code views such as JUnit stack traces, and more.
@@ -69,7 +69,7 @@ Listed among the official Dracula themes at [draculatheme.com/jenkins](https://d
 
 ## Installation
 
-The plugin needs Jenkins 2.541.3 or newer. The [Theme Manager](https://plugins.jenkins.io/theme-manager/) plugin is installed with it as a dependency.
+The plugin needs Jenkins 2.555.3 or newer. The [Theme Manager](https://plugins.jenkins.io/theme-manager/) plugin is installed with it as a dependency.
 The themes were checked page by page on Jenkins 2.580.1 in Chrome.
 
 **From the Update Center:**
@@ -85,10 +85,10 @@ The themes were checked page by page on Jenkins 2.580.1 in Chrome.
 
 ## Usage
 
-**For the whole instance:** go to **Manage Jenkins » Appearance**, select **Dracula**, **Dracula (Alucard)** or **Dracula (System)** and click **Save**.
+**For the whole instance:** go to **Manage Jenkins » Appearance**, select **Dracula** and/or **Dracula (Alucard)** for light and dark modes and click **Save**.
 To use the theme for every user, also select **Do not allow users to select a different theme**.
 
-**For one user:** open your user menu, go to **Appearance** and select one of the Dracula themes.
+**For one user:** open your user menu, go to **Appearance** and select the Dracula themes.
 
 ### Configuration as Code
 
@@ -98,10 +98,10 @@ With the [Configuration as Code](https://plugins.jenkins.io/configuration-as-cod
 appearance:
   themeManager:
     disableUserThemes: true
-    theme: "dracula"
+    theme:
+      light: "draculaAlucard"
+      dark: "dracula"
 ```
-
-Use `"draculaAlucard"` for Dracula (Alucard) and `"draculaSystem"` for Dracula (System).
 
 ## Palette
 
@@ -137,7 +137,7 @@ mvn verify
 ```
 
 All styles are in [`src/main/webapp/dracula.css`](src/main/webapp/dracula.css).
-Each theme is scoped to its own key, `[data-theme=dracula]`, `[data-theme=dracula-alucard]` or `[data-theme=dracula-system]`, so the stylesheet has no effect when a user selects a different theme.
+Each theme is scoped to its own key, `[data-theme=dracula]` or `[data-theme=dracula-alucard]`, so the stylesheet has no effect when a user selects a different theme.
 
 ## Contributing
 
