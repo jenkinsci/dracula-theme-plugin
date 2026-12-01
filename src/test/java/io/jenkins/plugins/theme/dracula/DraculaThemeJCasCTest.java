@@ -45,6 +45,19 @@ class DraculaThemeJCasCTest {
     }
 
     @Test
+    @ConfiguredWithCode("ConfigurationAsCodeSystem.yml")
+    void testConfigSystem(JenkinsConfiguredWithCodeRule j) {
+        // The symbol of the removed Dracula (System) theme still loads, as Dracula
+        assertTheme(DraculaTheme.class, DraculaTheme.class);
+    }
+
+    @Test
+    @ConfiguredWithCode("ConfigurationAsCodeSystem.yml")
+    void testExportSystem(JenkinsConfiguredWithCodeRule j) throws Exception {
+        assertExport("ConfigurationAsCodeExport.yml");
+    }
+
+    @Test
     @ConfiguredWithCode("ConfigurationAsCode.yml")
     void testExport(JenkinsConfiguredWithCodeRule j) throws Exception {
         assertExport("ConfigurationAsCodeExport.yml");
