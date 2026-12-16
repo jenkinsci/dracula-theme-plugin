@@ -99,6 +99,16 @@ class DraculaThemeTest {
     }
 
     @Test
+    void stylesheetSetsEveryElevation(JenkinsRule j) throws Exception {
+        // Without these, Jenkins 2.593 and newer fall back to the light backgrounds of core
+        List<Rule> rules = rules(stylesheet(j));
+        String tokens = rules.get(rules.size() - 1).body();
+        for (int level = 1; level <= 4; level++) {
+            assertThat(tokens, containsString("--elevation-" + level + "-background: var(--dracula-"));
+        }
+    }
+
+    @Test
     void pagesUseTheThemeKey(JenkinsRule j) throws Exception {
         ThemeManagerPageDecorator.get().setTheme(new ThemeSelection(new DraculaLightTheme(), new DraculaTheme()));
         try (JenkinsRule.WebClient wc = j.createWebClient()) {
