@@ -109,6 +109,12 @@
   --accent-color: var(--dracula-purple);
   --selection-color: var(--dracula-selection);
 
+  /* Elevation, used for the page frame, cards, tables and overlays on Jenkins 2.593 and newer */
+  --elevation-1-background: var(--dracula-background);
+  --elevation-2-background: var(--dracula-surface);
+  --elevation-3-background: var(--dracula-floating);
+  --elevation-4-background: var(--dracula-surface);
+
   /* Text */
   --text-color: var(--dracula-foreground);
   --text-color-secondary: var(--dracula-comment);
@@ -119,7 +125,7 @@
   /* Tabs - Deprecated */
   --tabs-background: var(--card-border-color);
 
-  /* Table */
+  /* Table, used by Jenkins 2.592 and older */
   --table-background: var(--dracula-surface);
 
   /* Side panel */
@@ -219,6 +225,6 @@
   --light-brown: var(--brown);
   --dark-brown: var(--brown);
 
-  /* Dropdowns, tooltips, dialogs and notifications on Jenkins 2.580 and newer */
+  /* Dropdowns, tooltips, dialogs and notifications on Jenkins 2.569 to 2.592 */
   --overlay-surface-background: var(--dracula-floating);
 }
